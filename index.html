@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohit – Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Mohit, a graduate and postgraduate. Visitors read about him, his education timeline, skills, projects and contact details. Clean blue and gold design with a light and dark theme. Similar to a resume or personal CV page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5fb; --surface:#ffffff; --ink:#14183a; --muted:#5b6082;
+  --accent:#3b4bff; --accent-ink:#ffffff; --gold:#ffb627; --line:#dde1f0;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Figtree","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#10122b;--surface:#191c3d;--ink:#eef0ff;--muted:#a3a8d0;--accent:#7b87ff;--accent-ink:#10122b;--line:#2b2f5c}
+}
+:root[data-theme="dark"]{--bg:#10122b;--surface:#191c3d;--ink:#eef0ff;--muted:#a3a8d0;--accent:#7b87ff;--accent-ink:#10122b;--line:#2b2f5c}
+*{box-sizing:border-box;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+nav b{font:800 1.2rem var(--display)}
+nav ul{display:flex;gap:18px;list-style:none;padding:0;overflow-x:auto}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;white-space:nowrap}
+nav a:hover{color:var(--accent)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:1rem}
+section{padding:64px 0}
+h1,h2,h3{font-family:var(--display);line-height:1.1}
+h2{font-size:2rem;margin-bottom:28px}
+.hero{padding:72px 0 56px}
+.hero h1{font-size:clamp(4rem,17vw,9.5rem);font-weight:800;letter-spacing:-.04em;color:var(--accent)}
+.hero p.role{font:600 1.3rem var(--display);margin:6px 0 14px}
+.hero p.lead{max-width:56ch;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#14183a}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:40px}
+.fact{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:6px;padding:14px 16px}
+.fact span{display:block;color:var(--muted);font-size:.85rem}
+.fact strong{font:700 1.35rem var(--display)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.98rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:.85rem}
+.timeline{border-left:3px solid var(--accent);padding-left:26px;display:grid;gap:26px}
+.timeline article{position:relative}
+.timeline article::before{content:"";position:absolute;left:-37px;top:7px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+.timeline time{color:var(--accent);font-weight:600;font-size:.9rem}
+.timeline h3{font-size:1.3rem;margin:2px 0 4px}
+.timeline p{color:var(--muted)}
+.skill{margin-bottom:16px}
+.skill div{display:flex;justify-content:space-between;font-weight:600;margin-bottom:5px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+form{display:grid;gap:12px;max-width:560px}
+input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px 13px;width:100%}
+textarea{min-height:120px;resize:vertical}
+button.btn{cursor:pointer;font:inherit;font-weight:600;justify-self:start}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);text-align:center;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <b>Mohit</b>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="theme" aria-label="Switch light or dark theme">🌓</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Mohit</h1>
+    <p class="role">Graduate &amp; Postgraduate · Learner · Builder</p>
+    <p class="lead">Hi, I’m Mohit. I finished my graduation, completed my postgraduation, and I’m now looking to turn what I’ve learned into real work. Take a look around.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><span>Date of birth</span><strong>31 July 2004</strong></div>
+      <div class="fact"><span>Age</span><strong id="age">–</strong></div>
+      <div class="fact"><span>Education</span><strong>Graduate, Postgraduate</strong></div>
+      <div class="fact"><span>Days on Earth</span><strong id="days">–</strong></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <div class="two">
+      <p>I’m a curious and hard-working person who enjoys learning new things and solving problems. My studies gave me a strong base, and I keep adding to it through practice and projects. I like clear goals, steady progress and working with good people.</p>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="card"><h3>Goal</h3><p>Grow in a role where I can learn and contribute.</p></div>
+        <div class="card"><h3>Style</h3><p>Honest, punctual and team-friendly.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="timeline">
+      <article>
+        <time>2022 – 2024 (edit)</time>
+        <h3>Postgraduate</h3>
+        <p>Add your degree name, university and score here, for example M.Sc. / MBA / M.Com.</p>
+      </article>
+      <article>
+        <time>2019 – 2022 (edit)</time>
+        <h3>Graduate</h3>
+        <p>Add your degree name, college and score here, for example B.Sc. / BBA / B.Com.</p>
+      </article>
+      <article>
+        <time>Before 2019 (edit)</time>
+        <h3>Schooling</h3>
+        <p>Add your 10th and 12th board, school and percentage here.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="two">
+      <div>
+        <div class="skill"><div><span>Communication</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div>
+        <div class="skill"><div><span>MS Office / Excel</span><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div>
+        <div class="skill"><div><span>Problem solving</span><span>80%</span></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="skill"><div><span>Research &amp; analysis</span><span>75%</span></div><div class="bar"><i style="width:75%"></i></div></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">Also good at</h3>
+        <div class="tags" style="margin-top:0">
+          <span class="tag">Teamwork</span><span class="tag">Time management</span><span class="tag">Leadership</span>
+          <span class="tag">Public speaking</span><span class="tag">Quick learner</span><span class="tag">Hindi</span><span class="tag">English</span>
+        </div>
+        <h3 style="margin:24px 0 12px">Interests</h3>
+        <div class="tags" style="margin-top:0">
+          <span class="tag">Technology</span><span class="tag">Reading</span><span class="tag">Cricket</span><span class="tag">Music</span><span class="tag">Travel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects &amp; achievements</h2>
+    <div class="grid">
+      <div class="card"><h3>Postgraduate project</h3><p>Describe your final-year or dissertation project and what you found.</p><div class="tags"><span class="tag">Research</span><span class="tag">Report</span></div></div>
+      <div class="card"><h3>Internship / training</h3><p>Add the company, your role and what you achieved.</p><div class="tags"><span class="tag">Experience</span></div></div>
+      <div class="card"><h3>Certificates</h3><p>List online courses, workshops or competitions you completed.</p><div class="tags"><span class="tag">Certified</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact me</h2>
+    <form id="cf">
+      <input id="n" placeholder="Your name" required aria-label="Your name">
+      <input id="e" type="email" placeholder="Your email" required aria-label="Your email">
+      <textarea id="m" placeholder="Your message" required aria-label="Your message"></textarea>
+      <button class="btn primary" type="submit">Send message</button>
+    </form>
+    <div class="links">
+      <a href="mailto:yourname@example.com">yourname@example.com</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">GitHub</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Mohit. All rights reserved.</footer>
+
+<script>
+(function(){
+  var dob=new Date(2004,6,31), now=new Date();
+  var age=now.getFullYear()-dob.getFullYear();
+  if(now<new Date(now.getFullYear(),6,31)) age--;
+  document.getElementById("age").textContent=age+" years";
+  document.getElementById("days").textContent=Math.floor((now-dob)/864e5).toLocaleString("en-IN");
+  document.getElementById("yr").textContent=now.getFullYear();
+
+  var root=document.documentElement;
+  document.getElementById("theme").addEventListener("click",function(){
+    var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme",dark?"light":"dark");
+  });
+
+  document.getElementById("cf").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var s=encodeURIComponent("Message from "+document.getElementById("n").value);
+    var b=encodeURIComponent(document.getElementById("m").value+"\n\nReply to: "+document.getElementById("e").value);
+    location.href="mailto:yourname@example.com?subject="+s+"&body="+b;
+  });
+})();
+</script>
+</body>
+</html>
